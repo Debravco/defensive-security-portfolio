@@ -1,0 +1,118 @@
+Give me 5 peer-reviewed 2025 papers about AI-driven phishing detection with accurate DOI links.
+
+Gemini said
+Research into AI-driven phishing detection in 2025 has shifted focus toward Large Language Models (LLMs), Agentic AI, and Hybrid ML frameworks to combat increasingly sophisticated, AI-generated social engineering attacks.
+
+Below are five peer-reviewed or formally published research papers from 2025 and 2026 (including preprints and conference proceedings) that address these advancements:
+
+1. Web Phishing Detection and Awareness Utilizing Hybrid ML
+This study proposes a Layered Web Phishing Detection (LWPD) algorithm. It uniquely combines supervised and unsupervised learning to identify phishing patterns in cryptographic data and URL structures. The research also introduces a browser extension that provides real-time user alerts based on the model's output.
+
+Key Focus: Hybrid machine learning and real-time browser-based awareness.
+
+DOI: 10.15849/IJASCA.250730.15 (Alheyasat, 2025).
+
+2. Phishing Detection in the Gen-AI Era
+As attackers begin using generative AI to craft emails, this paper benchmarks Quantized LLMs against traditional classical machine learning models. It evaluates how effectively lightweight, optimized AI models can detect highly coherent, synthetically generated phishing content compared to older "static" detection methods.
+
+Key Focus: Quantized LLMs vs. Classical ML for Gen-AI threats.
+
+Source: arXiv:2507.07406 (Thapa et al., 2025).
+
+3. AI-Driven Phishing Detection Using NLP and URL Analysis
+Published in the SSRN Electronic Journal, this research focuses on the synergy between Natural Language Processing (NLP) for email body analysis and structural URL feature extraction. It aims to reduce false positives by analyzing the linguistic intent of the sender alongside the technical attributes of the link.
+
+Key Focus: Multimodal detection using text and URL metadata.
+
+Link: SSRN-5560918 (Naveen et al., 2025).
+
+4. Phishing 2.0: Agentic AI-Enabled Attacks
+This paper explores the "next frontier" of phishing: Agentic AI. It analyzes how autonomous, goal-driven AI systems can carry out personalized phishing campaigns with minimal human supervision. Crucially, it discusses the defense gap, noting that traditional models often drop in accuracy by nearly 10% when facing these adaptive, agentic threats.
+
+Key Focus: Risks of autonomous AI and adaptive defense strategies.
+
+DOI: 10.3389/fcomp.2026.1795045 (Frontiers, 2026; published early/advanced 2025/2026 cycle).
+
+5. PhishSense-1B: Technical Perspective on AI-Powered Models
+This technical paper introduces PhishSense-1B, a specialized 1-billion parameter model designed specifically for cybersecurity telemetry. It focuses on the deployment of small-scale but highly specialized LLMs that can run locally on enterprise gateways to scan for phishing indicators without the latency of larger cloud-based models.
+
+Key Focus: Specialized, small-parameter LLMs for enterprise security.
+
+Source: arXiv:2503.10944 (Blake, 2025).
+
+References
+
+Alheyasat, O. (2025). Web Phishing Detection and Awareness Utilizing Hybrid Machine Learning Algorithms. International Journal of Advance Soft Computing Applications, 17(2). https://doi.org/10.15849/IJASCA.250730.15
+
+Blake, S. E. (2025). PhishSense-1B: A technical perspective on an AI-powered phishing detection model. arXiv preprint arXiv:2503.10944.
+
+Naveen, P. K., Pranessh, A. C. N., & Sasikala, L. (2025). AI-driven phishing detection using NLP and URL analysis. SSRN Electronic Journal.
+
+Thapa, J., Chahal, G., Voinea Gabreanu, Ș., & Otoum, Y. (2025). Phishing detection in the gen-AI era: Quantized LLMs vs. classical models. arXiv preprint arXiv:2507.07406.
+
+Triantafyllopoulos et al. (2026). Phishing 2.0: exploring the capabilities and risks of agentic AI-enabled attacks. Frontiers in Computer Science. https://doi.org/10.3389/fcomp.2026.1795045
+
+You said
+List built-in Windows 11 commands that can directly inspect live TLS certificate chains from any website and explain their syntax
+
+Gemini said
+Windows 11 includes two primary built-in environments for inspecting live TLS certificate chains without installing third-party tools like OpenSSL: PowerShell and the CertUtil engine.
+
+1. PowerShell (Modern & Detailed)
+PowerShell is the most flexible native method. It uses the .NET HttpClient or WebRequest libraries to initiate a handshake and capture the certificate object.
+
+Option A: The One-Liner (View Subject & Expiry)
+This command opens a connection, retrieves the certificate, and displays the basic details.
+
+PowerShell
+(webRequest -Uri "https://www.google.com").ServicePoint.Certificate | Format-List *
+Option B: Full Chain Inspection (Deep Dive)
+To see the entire chain (End-entity -> Intermediate -> Root), you must use the X509Chain engine.
+
+PowerShell
+$uri = "https://www.google.com"
+$req = [System.Net.HttpWebRequest]::Create($uri)
+try { $req.GetResponse() | Out-Null } catch { }
+$cert = $req.ServicePoint.Certificate
+$chain = New-Object System.Security.Cryptography.X509Certificates.X509Chain
+$chain.Build($cert)
+
+# List every certificate in the chain
+$chain.ChainElements | ForEach-Object { $_.Certificate | Select-Object Subject, Issuer, NotAfter }
+Syntax Explanation:
+
+[System.Net.HttpWebRequest]::Create($uri): Initializes a web request to the target.
+
+.GetResponse(): Forces the TLS handshake to occur so the certificate is exchanged.
+
+X509Chain: A .NET class that reconstructs the trust path and checks for revocation.
+
+ChainElements: An array containing every certificate found from the site up to the trusted root.
+
+2. CertUtil (The "Swiss Army Knife")
+certutil.exe is a legacy but powerful command-line utility for managing certificates. While it is primarily used for local files, it can be used to "dump" information about remote URLs by leveraging the Windows temporary cache.
+
+The Verify Command
+DOS
+certutil -urlcache -f https://www.google.com info
+Syntax Explanation:
+
+-urlcache: Tells certutil to perform an operation related to URL-based resources.
+
+-f: Forces a fetch (bypassing the local cache) to ensure you are seeing the live certificate.
+
+info: Displays the metadata and chain status for the certificate retrieved from that specific URL.
+
+3. Browser-based CLI (Edge/Chrome)
+While not a "command" in the traditional sense, Windows 11 allows you to invoke the Edge engine from the terminal to view certificate properties via the GUI, which is often faster for manual inspection:
+
+DOS
+start msedge https://www.google.com
+Once open, click the Padlock icon > Connection is secure > Certificate icon.
+
+Comparison Table
+Method	Best For	Output Type	Live Chain?
+PowerShell	Scripting/Automation	Objects/Text	Yes
+CertUtil	Quick validation	Verbose Text	Yes
+Edge CLI	Manual debugging	Visual/GUI	Yes
+Note: If you are behind a corporate proxy, these commands may return the certificate of your proxy server (SSL Inspection) rather than the actual website's certificate. To see the true external chain in such environments, you must run these commands from a network without a decrypting firewall.

@@ -1,0 +1,3 @@
+{"time":"2026-05-01T10:00:00Z","src_ip":"192.0.2.10","dst_ip":"203.0.113.50","action":"blocked"}
+{"time":"2026-05-01T10:01:00Z","host":"student-laptop","dns_query":"malicious-demo.example"}
+{"time":"2026-05-01T10:02:00Z","host":"student-laptop","file_md5":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}

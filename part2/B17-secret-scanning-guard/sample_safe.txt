@@ -1,0 +1,1 @@
+This is safe text. It contains no real or fake secrets.

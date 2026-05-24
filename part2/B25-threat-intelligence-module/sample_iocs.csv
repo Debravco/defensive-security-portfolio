@@ -1,0 +1,4 @@
+type,value,threat,confidence
+ip,203.0.113.50,example command and control server,high
+domain,malicious-demo.example,example phishing domain,medium
+hash,d41d8cd98f00b204e9800998ecf8427e,empty-file md5 demo,low

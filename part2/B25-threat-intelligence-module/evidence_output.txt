@@ -1,0 +1,3 @@
+IOC matches: 2
+{"event": {"action": "blocked", "dst_ip": "203.0.113.50", "src_ip": "192.0.2.10", "time": "2026-05-01T10:00:00Z"}, "ioc": "203.0.113.50", "line": 1, "threat": "example command and control server", "type": "ip"}
+{"event": {"dns_query": "malicious-demo.example", "host": "student-laptop", "time": "2026-05-01T10:01:00Z"}, "ioc": "malicious-demo.example", "line": 2, "threat": "example phishing domain", "type": "domain"}

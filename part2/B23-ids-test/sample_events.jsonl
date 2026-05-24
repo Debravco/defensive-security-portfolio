@@ -1,0 +1,11 @@
+{"event":"login_failed","src_ip":"10.0.0.5","username":"admin"}
+{"event":"login_failed","src_ip":"10.0.0.5","username":"admin"}
+{"event":"login_failed","src_ip":"10.0.0.5","username":"admin"}
+{"event":"login_failed","src_ip":"10.0.0.5","username":"admin"}
+{"event":"connection","src_ip":"10.0.0.9","dst_port":22}
+{"event":"connection","src_ip":"10.0.0.9","dst_port":80}
+{"event":"connection","src_ip":"10.0.0.9","dst_port":443}
+{"event":"connection","src_ip":"10.0.0.9","dst_port":3306}
+{"event":"connection","src_ip":"10.0.0.9","dst_port":8080}
+{"event":"http_request","src_ip":"10.0.0.8","path":"/products?id=1","user_agent":"sqlmap/1.8"}
+{"event":"login_success","src_ip":"10.0.0.7","username":"student"}

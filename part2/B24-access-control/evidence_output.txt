@@ -1,0 +1,9 @@
+mohammad   -> submit_assignment : ALLOW
+mohammad   -> grade_assignment  : DENY
+sam        -> grade_assignment  : ALLOW
+ali        -> manage_users      : DENY
+owner      -> manage_users      : ALLOW
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

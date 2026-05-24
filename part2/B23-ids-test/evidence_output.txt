@@ -1,0 +1,5 @@
+Events analysed: 11
+Alerts generated: 3
+{"count": 4, "src_ip": "10.0.0.5", "type": "possible_bruteforce"}
+{"ports": [22, 80, 443, 3306, 8080], "src_ip": "10.0.0.9", "type": "possible_port_scan"}
+{"src_ip": "10.0.0.8", "tool": "sqlmap", "type": "web_attack_tool_user_agent"}

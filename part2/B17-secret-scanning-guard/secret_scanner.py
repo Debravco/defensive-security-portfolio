@@ -27,11 +27,21 @@ def shannon_entropy(value: str) -> float:
     return -sum((count / len(value)) * math.log2(count / len(value)) for count in counts.values())
 
 
+def is_text_candidate(path: Path) -> bool:
+    return path.is_file() and (path.suffix in TEXT_SUFFIXES or path.name == ".env")
+
+
 def iter_files(root: Path):
+    """Yield a single file or all relevant text files under a directory."""
+    if root.is_file():
+        if is_text_candidate(root):
+            yield root
+        return
+
     for path in root.rglob("*"):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
-        if path.is_file() and (path.suffix in TEXT_SUFFIXES or path.name == ".env"):
+        if is_text_candidate(path):
             yield path
 
 

@@ -1,1 +1,4 @@
-PASS: no likely secrets found
+FAIL: likely secrets found
+part2/B17-secret-scanning-guard/sample_unsafe.env:2: generic assignment of secret/password/api key: password="CorrectHorseBatteryStaple"
+part2/B17-secret-scanning-guard/sample_unsafe.env:3: AWS access key style token: api_key="AKIAABCDEFGHIJKLMNOP"
+part2/B17-secret-scanning-guard/sample_unsafe.env:3: generic assignment of secret/password/api key: api_key="AKIAABCDEFGHIJKLMNOP"

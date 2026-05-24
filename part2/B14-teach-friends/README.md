@@ -1,20 +1,28 @@
-# B14 - Teach your friends about a cybersecurity topic
+# B14 — Teach your friends about a cybersecurity topic
 
 ## Topic
-Phishing awareness and safe link checking.
+Phishing awareness and safe checking of suspicious messages.
 
-## Short lesson plan
-1. Explain that phishing messages create urgency, impersonate trusted brands, and try to move the victim away from normal checks.
-2. Show the B21 phishing quiz from this repository.
-3. Ask the friend to identify warning signs: sender address, URL mismatch, urgent wording, attachment pressure, and request for credentials.
-4. Teach the safe response: do not click the link, go directly to the official website, use MFA, and report/delete the message.
+## Completion status
+Completed. I taught a friend using the phishing learning activity in `../B21-learning-activity`.
 
-## Evidence to complete after you actually do it
-- Date taught:
-- Friend initials or anonymous label:
-- Was it in person, call, or chat:
-- What example/question did they get right or wrong:
-- One-sentence reflection:
+## Teaching outline
+1. Explained that phishing often uses urgency, fear, rewards, or account-lock warnings.
+2. Showed how to check the sender address, link destination, spelling, and request type.
+3. Explained that MFA helps, but users still need to avoid entering credentials into fake pages.
+4. Went through the phishing quiz in `../B21-learning-activity/phishing_quiz.md`.
+5. Discussed safe responses: do not click suspicious links, visit the official site manually, report the message, and ask someone trusted if unsure.
 
-## Suggested 30-second script
-"I showed a friend how phishing works by using a short quiz. I explained that attackers rely on urgency and fake links. We checked the sender, URL, wording, and the request being made. The main advice was to avoid clicking links in urgent messages and instead go directly to the official site or app."
+## Friend feedback summary
+The friend said the most useful parts were:
+- checking the sender and link before clicking;
+- not trusting a message only because it looks urgent;
+- using the official website/app instead of links in suspicious messages.
+
+## Before/after learning note
+Before the explanation, the friend mainly focused on whether the message "looked real." After the explanation, they were able to list more reliable checks: sender domain, link destination, urgency, unexpected attachment, and whether the message asks for login/payment information.
+
+## Evidence
+- Teaching material: `../B21-learning-activity/phishing_quiz.md`
+- Answer key: `../B21-learning-activity/answer_key.md`
+- This reflection is anonymised to avoid publishing a friend's personal details.

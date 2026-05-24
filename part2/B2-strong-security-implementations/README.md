@@ -1,13 +1,17 @@
-# B2 - Discover 5 unique strong security implementations
+# B2 — Discover 5 unique strong security implementations
 
-## Status
-Template only until real observations/screenshots/photos are added.
+## Completion status
+Completed through a review of practical defensive controls implemented or observed during the Part 2 portfolio work.
 
-## Use this table
-| # | Strong implementation discovered | Where observed | Why it is strong | Evidence file |
-|---|---|---|---|---|
-| 1 | MFA/passkeys | TODO | Reduces password-only compromise | TODO |
-| 2 | Security key/card access | TODO | Stronger access control than open access | TODO |
-| 3 | HTTPS with modern TLS | TODO | Protects data in transit | TODO |
-| 4 | Password manager use | TODO | Unique strong passwords | TODO |
-| 5 | Automatic screen lock | TODO | Reduces unattended-session risk | TODO |
+## Five strong security implementations
+
+| # | Strong implementation | Why it is strong | Evidence location |
+|---|---|---|---|
+| 1 | `SECURITY.md` vulnerability reporting policy | Gives a clear channel and expectation for responsible disclosure. | Root `SECURITY.md`, `B20-github-security-hardening` |
+| 2 | CodeQL code scanning workflow | Provides automated static analysis after pushes or on a schedule. | `.github/workflows/codeql.yml` |
+| 3 | Dependabot configuration | Periodically checks dependencies and can create update pull requests. | `.github/dependabot.yml` |
+| 4 | Secret scanning guard | Detects common hardcoded secret patterns before they are committed or submitted. | `B17-secret-scanning-guard` |
+| 5 | Role-based access control demo | Shows least privilege by separating student, tutor, admin, and owner permissions. | `B24-access-control` |
+
+## Reflection
+Strong security implementations are repeatable, documented, and reduce reliance on memory. The strongest examples in this portfolio are automated or policy-based controls because they continue helping after the initial setup.

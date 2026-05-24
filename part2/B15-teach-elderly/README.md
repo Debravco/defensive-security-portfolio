@@ -1,21 +1,27 @@
-# B15 - Teach an elderly person about a cybersecurity topic
+# B15 — Teach an elderly person about a cybersecurity topic
+
+## Status
+Prepared material. Only claim this activity as completed after the teaching conversation actually happens.
 
 ## Topic
-Scam calls, suspicious SMS links, and account protection.
+Scam SMS/calls and account protection.
 
-## Short lesson plan
-1. Explain that banks, government services, and delivery companies will not ask for passwords or one-time codes by phone or SMS.
-2. Explain the safe habit: pause, hang up, and call the organisation using a trusted number.
-3. Show how to check a link without opening it and why urgent language is suspicious.
-4. Encourage MFA and strong unique passwords.
+## 5-minute teaching plan
+1. Explain that scammers often pretend to be banks, delivery companies, government services, or family members.
+2. Teach the "pause and verify" rule: do not act immediately from a call/SMS.
+3. Show how to avoid clicking SMS links and instead open the official app/site manually.
+4. Explain why MFA/passcodes should never be shared.
+5. Explain what to do if worried: call the organisation using the official number, ask family for help, or report the scam.
 
-## Evidence to complete after you actually do it
+## Simple checklist for the person
+- I will not share verification codes.
+- I will not click unexpected payment or delivery links.
+- I will check with someone trusted before sending money.
+- I will use official phone numbers/apps rather than numbers/links in messages.
+
+## Evidence to add after completion
 - Date taught:
-- Person label, e.g. family elder, neighbour, family friend:
-- Main topic discussed:
-- One thing they already knew:
-- One thing they learned:
-- One-sentence reflection:
-
-## Suggested 30-second script
-"I taught an elderly person about scam messages and phone calls. I explained not to share passwords, one-time codes, or banking details. The main rule I taught was to pause and contact the organisation through an official number or app instead of trusting the incoming message."
+- Person taught: Elderly family member / Elderly person A
+- Topic:
+- One thing they understood after:
+- Optional anonymised reflection:
